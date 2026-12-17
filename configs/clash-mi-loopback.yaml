@@ -1,0 +1,47 @@
+# 续签管家回环配置（Clash Mi / mihomo 系独立配置）
+# 只收 10.7 网段反射回本机，其余流量不进隧道、正常上网不受影响；不含真实节点。
+# 用法：Clash Mi 新建配置粘贴导入（或一键链接导入，见 App 回环通道页），选中后连接。
+# 注意：route-address 与 inet4-route-address 必须同时写（iOS 实际应用后者），
+# 只写前者会吞默认路由。切到本配置期间原机场配置不生效，续签完切回。
+mode: rule
+ipv6: false
+proxies:
+  - name: Direct
+    type: direct
+proxy-groups:
+  - name: Out
+    type: select
+    proxies:
+      - Direct
+rules:
+  - MATCH,DIRECT
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: redir-host
+  fake-ip-range: 10.7.1.1/16
+  nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+tun:
+  enable: true
+  stack: gvisor
+  mtu: 1280
+  auto-route: true
+  dns-hijack:
+    - any:53
+  loopback-address:
+    - 10.7.0.1
+  route-address:
+    - 10.7.0.0/16
+    - 172.19.0.0/16
+    - fdfe:dcbe:9876::/126
+  route-exclude-address:
+    - 0.0.0.0/0
+  inet4-route-address:
+    - 10.7.0.0/16
+    - 172.19.0.0/16
+  inet6-route-address:
+    - fdfe:dcbe:9876::/126
+  inet4-route-exclude-address:
+    - 0.0.0.0/0
