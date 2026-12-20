@@ -19,9 +19,9 @@
 5. 用小号 Apple ID 登录（不要用主力号），Install 页选 Custom .ipa，粘贴官方安装包链接，点 Install。
 6. 桌面出现续签管家后打开（未受信任去设置 → 通用 → VPN 与设备管理信任团队），加账号、自配对，之后 QX 常开即可自动续签。
 
-官方安装包（未签名，v0.3.3）：
-https://github.com/iosjs520/SignKeeper/releases/download/v0.3.3/SignKeeper-0.3.3-unsigned.ipa
-SHA256: 61ad2e721bd5cb625e5f32c0ec506f315bff76398a49ad044a6ec7d9927a58b0
+官方安装包（未签名，v0.7.1）：
+https://github.com/iosjs520/SignKeeper/releases/download/v0.7.1/SignKeeper-0.7.1-unsigned.ipa
+SHA256: 7f5e6f9b25c0b270ed42a0e5356a1360178c971e9022fc10060e3cf40d4dbb60
 
 ## 说明
 
