@@ -1,31 +1,120 @@
-# 续签管家 SignKeeper
+<p align="center"><img src="assets/icon-1024.png" width="128" alt="续签管家"></p>
 
-无电脑 Apple ID 签名工具：全程不用电脑、不越狱，用你自己的 Apple ID 在手机上签名安装与自动续签。
+<h1 align="center">续签管家 SignKeeper</h1>
+
+<p align="center"><b>在 iPhone 上签名、安装、续签你的 App，不用连电脑。</b><br>
+个人 Apple ID 免费签约 7 天一续，也可导入自备证书长期直装，两种模式随时切换。</p>
+
+<p align="center">
+<a href="https://github.com/iosjs520/SignKeeper/releases"><img src="https://img.shields.io/github/v/release/iosjs520/SignKeeper?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2E3136" alt="最新版本"></a>
+<a href="https://github.com/iosjs520/SignKeeper/releases"><img src="https://img.shields.io/github/downloads/iosjs520/SignKeeper/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=2E3136" alt="下载量"></a>
+<img src="https://img.shields.io/badge/iOS-17.4%2B-525D73" alt="iOS 17.4+">
+<a href="https://t.me/iosjs520"><img src="https://img.shields.io/badge/Telegram-%E9%A2%91%E9%81%93-2E3136" alt="Telegram 频道"></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/iosjs520/SignKeeper/releases/latest">下载最新版本</a> ·
+<a href="#核心功能">核心功能</a> ·
+<a href="#签名模式对比">签名模式对比</a> ·
+<a href="#开始使用">开始使用</a> ·
+<a href="#本机回环配置">本机回环配置</a> ·
+<a href="#常见问题">常见问题</a>
+</p>
+
+> [!IMPORTANT]
+> 本仓库只发布正式安装包与更新说明，不含源代码。安装包请从本仓库 Releases 或 Telegram 频道 [@iosjs520](https://t.me/iosjs520) 获取；登录 Apple ID 只在 App 内进行，不要在任何网页填写你的 Apple ID 密码。
 
 ## 界面预览
 
 | 首页 | 应用 | 导入 | 软件源 | 设置 |
-| --- | --- | --- | --- | --- |
+|---|---|---|---|---|
 | ![首页](screenshots/home.jpg) | ![应用](screenshots/apps.jpg) | ![导入](screenshots/import.jpg) | ![软件源](screenshots/sources.jpg) | ![设置](screenshots/settings.jpg) |
 
-## 首次安装（iOS 27+，无电脑）
+## 核心功能
 
-路线：Quantumult X 回环 + a-Shell mini + siboot 引导，本机签直装，无网页弹窗，Apple ID 密码只在手机上输入、不出手机。
+| 功能 | 说明 |
+|---|---|
+| **双签名模式** | 个人 Apple ID（多账号池）与自备证书（证书库）平级共存，导入、软件源、续签全链路认当前模式，随时切换不丢数据。 |
+| **两阶段签装续签** | 先联网准备（申请描述文件、签名、缓存已签包），再等回环通自动发送安装；到期提醒，临期一键续签。 |
+| **软件源** | 兼容 AltStore / SideStore 通用 JSON 源，自定义添加，浏览、搜索、历史版本、更新检查，下载断点续传、校验后签装。 |
+| **文件工作台** | 统一管理导入文件与处理队列，IPA / deb 查看与提取，下载中心集中看进度。 |
+| **无线传输与备份** | WebDAV 无线传文件、连接远程网盘，AES-GCM 加密备份与还原。 |
+| **多开副本与快照** | 同一 App 多开副本、槽位复用，升级前建快照，出问题回滚。 |
+| **插件注入** | 导入 dylib / deb 插件注入目标 App 后签名安装。 |
+| **签名与导入偏好** | 快捷安装自动化、文件自动化、默认改包配置、打包输出命名模板，一次设置长期生效。 |
+| **隐私** | 账号材料只存本机钥匙串，密码不出手机，不经过任何服务器代签。 |
 
-1. App Store 免费装 a-Shell mini；打开 Quantumult X 并连 Wi-Fi。
-2. QX 配置 `[general]` 加一行 `reflected_routes = 10.7.0.1/32`（已有则跳过），保存后断开 QX 重连。
-3. 运行「续签管家·首次安装」快捷指令，选菜单第 2 步，自动在 a-Shell mini 里运行 siboot 官方引导命令，本地网络权限点允许。
-4. 配对：设置 → 隐私与安全性 → 开发者模式 → 最下面 Pair with siboot，输锁屏密码 + 6 位码。
-5. 用小号 Apple ID 登录（不要用主力号），Install 页选 Custom .ipa，粘贴官方安装包链接，点 Install。
-6. 桌面出现续签管家后打开（未受信任去设置 → 通用 → VPN 与设备管理信任团队），加账号、自配对，之后 QX 常开即可自动续签。
+界面支持浅色与深色外观、强调色与桌面图标切换（6 款备选）。
 
-官方安装包（未签名，v0.7.1）：
-https://github.com/iosjs520/SignKeeper/releases/download/v0.7.1/SignKeeper-0.7.1-unsigned.ipa
-SHA256: 7f5e6f9b25c0b270ed42a0e5356a1360178c971e9022fc10060e3cf40d4dbb60
+## 签名模式对比
 
-## 说明
+| 维度 | 个人 Apple ID | 自备证书 |
+|---|---|---|
+| **使用门槛** | 用你现有的免费 Apple ID 即可 | 自备 .p12 证书与描述文件导入 |
+| **安装数量** | 受免费账号名额限制（同时 3 个） | 按证书权限，不限数量直装 |
+| **有效期** | 约 7 天，到期在 App 内续签 | 按证书有效期，换证可批量重签 |
+| **模式切换** | 随时导入证书升级 | 随时切回 ID 模式 |
 
-- 免费 Apple ID：自签 App 7 天到期、每台设备同时最多 3 个，续签管家自动续签。
-- 只从本仓库下载、只运行官方引导命令，谨防仿冒站盗 Apple ID。
-- iOS 17.4–26 首次安装需电脑生成配对文件导入一次，之后无电脑。
-- 快捷指令陆续整理进本仓库；引导命令现借用 siboot（MIT）官方渠道。
+## 开始使用
+
+> 需要 iOS 17.4 或更新版本的 iPhone；首次安装需要电脑或其它签名工具帮忙装一次，之后签装续签全在手机上完成。
+
+### 1. 下载安装包
+
+前往 [Releases](https://github.com/iosjs520/SignKeeper/releases/latest) 下载最新版 `SignKeeper-*-unsigned.ipa`（未签名包）。
+
+### 2. 首次安装
+
+用电脑端签名工具（或你已有的签名方式）把 IPA 签名安装到 iPhone，并在「设置 › 通用 › VPN 与设备管理」里信任开发者。
+
+### 3. 配对（只做一次）
+
+- **iOS 27**：打开续签管家开始自配对 → 系统设置开发者模式最底部「与续签管家配对」输开机密码 → 通知弹出的 6 位码输回 App。
+- **iOS 17.4–26**：电脑上用 iDevice Pair 生成配对文件，传到手机后在 App 内手动导入。
+
+### 4. 添加签名身份并签装
+
+连 Wi-Fi、开回环工具（见下），在「设置 › 签名身份」添加 Apple ID 或导入证书，然后从「导入」选 IPA 或从「软件源」下载，即可签名安装；到期前在首页一键续签。
+
+## 本机回环配置
+
+签装与续签时，App 需要把发往 `10.7.0.1` 的本机连接回环到系统服务，二选一：
+
+- **平时不用代理工具**：装 LocalDevVPN 或 StosVPN，需要签装续签时开启即可，移动网络也可用。
+- **平时常开代理工具**：把 `10.7.0.1/32` 纳入隧道回环后重连一次，挂着日常代理直接签装。注意：代理工具回环需连接 Wi-Fi，纯蜂窝下系统限制发送不了。
+
+| 工具 | 配置 |
+|---|---|
+| Quantumult X | 配置文件 `[general]` 添加 `reflected_routes = 10.7.0.1/32` 并重连 |
+| Shadowrocket（小火箭） | 设置 › 其它 › 开启「包含路由 10.7.0.1/32」，断开重连 |
+| Clash Mi / Stash | 覆写配置添加 `tun.loopback-address: [10.7.0.1]` 并重连 |
+| Surge | 开启增强模式，`[General]` 加 `tun-included-routes = %INSERT% 10.7.0.1/32`，`[IP Rewrite]` 加 `10.7.0.1 = reflect` |
+| Loon | `[General]` 加 `include-tun = 10.7.0.1/32`，`[IP Rewrite]` 加 `10.7.0.1 = reflect` |
+| Egern | 虚拟接口回流地址添加 `10.7.0.1` 保存重连 |
+| sing-box | `tun` 入站添加 `"loopback_address": ["10.7.0.1"]` 并重连 |
+
+App 内有一键自检，回环通了会明确提示。
+
+## 常见问题
+
+**免费 ID 和证书模式有什么区别？**
+免费 ID 零门槛，约 7 天续签一次、同时最多装 3 个；证书模式按证书有效期长期有效、不限数量。两种模式可随时切换，已装应用与数据保留。
+
+**为什么纯蜂窝下签装卡住？**
+iOS 系统限制：代理工具回环在纯蜂窝下发不出去。连上 Wi-Fi（别人热点也算）即可；LocalDevVPN / StosVPN 不受此限。
+
+**续签管家自己到期了怎么办？**
+在到期前打开 App 续签自己即可；真过期了，用电脑或其它签名工具重装一次，数据还在。
+
+**账号安全吗？**
+Apple ID 登录与签名都在手机本地完成，账号材料存本机钥匙串，没有服务器代签，也不要把密码填到任何网页。
+
+**软件源怎么加？**
+「软件源」页添加 AltStore / SideStore 通用 JSON 源地址即可；也可以自己搭源，把 IPA 放到可下载地址、写一份 source.json 托管后添加。
+
+## 更多
+
+- [全部历史发布](https://github.com/iosjs520/SignKeeper/releases)
+- [Telegram 频道 @iosjs520](https://t.me/iosjs520)（更新通知与交流群入口）
+
+续签管家与 Apple Inc. 无关，仅供在个人合法拥有或控制的 iOS 设备上自用签名。
