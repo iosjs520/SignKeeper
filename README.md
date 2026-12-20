@@ -2,6 +2,12 @@
 
 无电脑 Apple ID 签名工具：全程不用电脑、不越狱，用你自己的 Apple ID 在手机上签名安装与自动续签。免费开源，AGPL-3.0。
 
+## 界面预览
+
+| 首页 | 应用 | 导入 | 软件源 | 设置 |
+| --- | --- | --- | --- | --- |
+| ![首页](screenshots/home.jpg) | ![应用](screenshots/apps.jpg) | ![导入](screenshots/import.jpg) | ![软件源](screenshots/sources.jpg) | ![设置](screenshots/settings.jpg) |
+
 ## 首次安装（iOS 27+，无电脑）
 
 路线：Quantumult X 回环 + a-Shell mini + siboot 引导，本机签直装，无网页弹窗，Apple ID 密码只在手机上输入、不出手机。
