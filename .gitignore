@@ -1,0 +1,27 @@
+# macOS / Xcode
+.DS_Store
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+DerivedData/
+build/
+.build/
+.swiftpm/
+
+# 构建产物
+*.ipa
+*.tipa
+*.dSYM.zip
+
+# 凭据与配对材料（绝不入库）
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.mobileprovision
+*.provisionprofile
+pairing-file*.json
+*.lockdown
+.env
+.env.*

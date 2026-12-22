@@ -5,10 +5,13 @@
 <p align="center"><b>在 iPhone 上签名、安装、续签你的 App，不用连电脑。</b><br>
 个人 Apple ID 免费签约 7 天一续，也可导入自备证书长期直装，两种模式随时切换。</p>
 
+<p align="center"><b>免费开源 · AGPL-3.0</b> —— 源码就在本仓库，任何人可自行构建核对。</p>
+
 <p align="center">
 <a href="https://github.com/iosjs520/SignKeeper/releases"><img src="https://img.shields.io/github/v/release/iosjs520/SignKeeper?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2E3136" alt="最新版本"></a>
 <a href="https://github.com/iosjs520/SignKeeper/releases"><img src="https://img.shields.io/github/downloads/iosjs520/SignKeeper/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=2E3136" alt="下载量"></a>
 <img src="https://img.shields.io/badge/iOS-17.4%2B-525D73" alt="iOS 17.4+">
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-2E3136" alt="AGPL-3.0"></a>
 <a href="https://t.me/iosjs520"><img src="https://img.shields.io/badge/Telegram-%E9%A2%91%E9%81%93-2E3136" alt="Telegram 频道"></a>
 </p>
 
@@ -18,11 +21,13 @@
 <a href="#签名模式对比">签名模式对比</a> ·
 <a href="#开始使用">开始使用</a> ·
 <a href="#本机回环配置">本机回环配置</a> ·
-<a href="#常见问题">常见问题</a>
+<a href="#常见问题">常见问题</a> ·
+<a href="#从源码构建">从源码构建</a> ·
+<a href="#许可证与致谢">许可证与致谢</a>
 </p>
 
 > [!IMPORTANT]
-> 本仓库只发布正式安装包与更新说明，不含源代码。安装包请从本仓库 Releases 或 Telegram 频道 [@iosjs520](https://t.me/iosjs520) 获取；登录 Apple ID 只在 App 内进行，不要在任何网页填写你的 Apple ID 密码。
+> 本项目免费开源（AGPL-3.0），源码与正式安装包都在本仓库。安装包请从本仓库 Releases 或 Telegram 频道 [@iosjs520](https://t.me/iosjs520) 获取，也可以按下方「从源码构建」自行编译；登录 Apple ID 只在 App 内进行，不要在任何网页填写你的 Apple ID 密码。
 
 ## 界面预览
 
@@ -111,6 +116,45 @@ Apple ID 登录与签名都在手机本地完成，账号材料存本机钥匙�
 
 **软件源怎么加？**
 「软件源」页添加 AltStore / SideStore 通用 JSON 源地址即可；也可以自己搭源，把 IPA 放到可下载地址、写一份 source.json 托管后添加。
+
+## 从源码构建
+
+需要 macOS + Xcode（部署目标 iOS 17.0，Swift 5）：
+
+```bash
+git clone https://github.com/iosjs520/SignKeeper.git
+cd SignKeeper
+./build.sh   # 产物 build/SignKeeper-unsigned.ipa（未签名）
+```
+
+也可以用 Xcode 直接打开 `SignKeeper.xcodeproj` 构建 `SignKeeper` scheme。
+
+仓库布局：
+
+| 路径 | 内容 |
+|---|---|
+| `SignKeeper/` | App 源码（SwiftUI） |
+| `SignKeeper.xcodeproj` | Xcode 工程 |
+| `Vendor/` | vendored 第三方组件（minimuxer、SideSign、AnisetteKit、CodeSignKit、GSACryptoKit、libdeflate），以本地 Swift 包引用；每个组件目录内有 `PROVENANCE.txt` 记录来源 commit 与修改说明 |
+| `build.sh` | 命令行构建未签名 IPA |
+| `.github/workflows/build.yml` | GitHub Actions 在 macOS 上构建未签名 IPA 并上传 artifact，任何人可自行构建比对 |
+
+构建时 Swift Package Manager 会按各 `Package.swift` 钉版从上游下载
+远程依赖（Unicorn、swift-crypto、ZIPFoundation 等二进制/源码包），
+首次构建需要联网。产物是未签名 IPA，安装方式与 Releases 包相同
+（见「开始使用」）；用自己的 Apple ID 签名时 Bundle ID 冲突会自动
+加团队后缀，fork 发布请改名改图标（见下）。
+
+## 许可证与致谢
+
+本项目以 **AGPL-3.0-only** 开源，许可证全文见 [LICENSE](LICENSE)。
+第三方组件的来源、版本、许可证与修改说明见
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [NOTICE.md](NOTICE.md)：
+感谢 SideStore、AltStore、minimuxer、SideSign、AnisetteKit、idevice、
+LocalDevVPN、siboot、Feather 等开源项目及其作者。
+
+项目名「续签管家 / SignKeeper」与图标不随 AGPL 授权：fork 必须改名
+改图标，不得冒充官方发布。
 
 ## 更多
 

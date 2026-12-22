@@ -1,0 +1,36 @@
+Source: https://github.com/mahee96/AnisetteKit
+Commit: db8b41022697b6c19be8a5f01a1ce834145a2a26 (main)
+License: LICENSE 为纯 AGPL-3.0 原文；README 另有 App Store 分发禁止/
+  教育研究等表述（AGPL 之外附加声明，如实登记；本项目不上 App Store）。
+Vendored: Sources/ + Native/ + Package.swift + README.md + LICENSE（未带 Tests）。
+Modifications (SignKeeper):
+  1. Package.swift: 删除测试 target；Unicorn binaryTarget 保持远程 +
+     checksum 52e4ac9e2d704c4941adc2c381df8706aabf673dc843611a90b33ad349d562db
+     （https://github.com/mahee96/unicorn/releases/download/2.1.4-xcf-a53ddc9/Unicorn.xcframework.zip，
+     Unicorn 本体 GPL-2.0，风险单独登记于 NOTICE.md）。
+  2. Sources/AnisetteKitLogging.swift: debugLog 上游无条件 print，
+     改为 AnisetteKitLogging.isLoggingEnabled 开关控制、默认全关。
+  3. Sources/Constants.swift: clientInfo/UA 改为 anisette-v3-server 验证组合
+     (MacBookPro13,2/macOS 13.1/akd)，上游 26.6 组合真机 finish provisioning
+     被 401 ec=-29003 拒（2026-12-17）。
+  4. Sources/AnisetteClient.swift: provisioning 请求不带默认 RINFO/SRL-NO；
+     HTTP 错误透传苹果 Status.ec/em；routing 提取补 Response 的
+     X-Apple-I-MD-RINFO 字段。
+  5. (0.3.3) Constants.swift: defaultClientInfo 改 Android 自称
+     (Pixel 8/Android 14/com.apple.android.music)——ADI 库来自 Android
+     Apple Music，苹果校验平台一致性，自称 Mac 的 provisioning finish
+     被 401 ec=-29003 拒（0.3.2 换 Mac 型号组合仍拒，真机实证）；
+     新增 macClientInfo 供 apptokens/门户阶段分段自称 Mac（-80046）；
+     Content-Type 改 text/xml（gsd 拒 text/x-xml-plist、gsa 拒
+     application/x-xml-plist，本机无账号复现：Android 自称 SPIM 走
+     gsd，text/x-xml-plist 403 HTML / text/xml 200）。
+  6. (0.3.3) AnisetteDataProvider 新增 cancelProvision（调上游已有的
+     cancel_provision_uc/_c）；AnisetteClient.runProvisioningFlow 在
+     start 后任何失败都销毁 session 再抛错——否则 pending session 使
+     下一次 start 报 -45063（0.3.2 换身份重试即死于此，真机实证）。
+     provisioning 请求 SRL-NO 恢复默认 "0"。
+  7. (0.4.0) AnisetteClient.swift: memory 存储 cleanup 不再删除
+     rinfo 文件与 uuid provisioning 目录——provisioning 下发的
+     rinfo 与 identifier+blob 一起跨 fetch/跨进程持久化，避免
+     每次新建 client 回退默认 RINFO 与 provisioning 时不一致
+     （DIAGNOSIS-22410-20261217 第 3 条隐患修复）。

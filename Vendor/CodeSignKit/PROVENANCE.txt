@@ -1,0 +1,9 @@
+Source: https://github.com/mahee96/CodeSignKit
+Commit: d0c67710fda9a2646b9e829cb2cf443892728371 (main)
+License: LICENSE 为纯 AGPL-3.0 原文；README 另有 App Store 分发禁止/
+  教育研究等表述（如实登记；本项目不上 App Store）。
+Vendored: Sources/ + Package.swift + README.md + LICENSE（未带 CLI/Tests）。
+Modifications (SignKeeper):
+  Package.swift: 删除 CLI 可执行与测试 target；测试专用的 OpenSSL
+  binaryTarget 一并删除（库本体不依赖它，避免无谓下载二进制）。
+  swift-crypto exact 4.3.1、swift-asn1 exact 1.6.0 保持远程钉版。

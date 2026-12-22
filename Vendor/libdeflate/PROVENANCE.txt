@@ -1,0 +1,7 @@
+Source: https://github.com/SideStore/libdeflate
+Commit: da6c7dae03b78dc71af973664575e4209786fbfe (master)
+License: MIT（见 COPYING）。
+Vendored: lib/ + include/ + Package.swift + COPYING + README.md
+  （未带 programs/scripts；上游 Package.swift 本就 exclude 它们）。
+Modifications (SignKeeper): 无代码修改，仅 vendored 为本地路径包，
+  供 SideSign 以 path 依赖引用（避免 branch 浮动）。

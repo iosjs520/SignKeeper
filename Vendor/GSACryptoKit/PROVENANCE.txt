@@ -1,0 +1,8 @@
+Source: https://github.com/mahee96/GSACryptoKit
+Commit: eae2590eaf17fe98ce9c76b3ec2bd42b780eb123 (main)
+License: LICENSE 为纯 AGPL-3.0 原文；README 另有 App Store 分发禁止/
+  教育研究等表述（如实登记；本项目不上 App Store）。
+Vendored: Sources/ + Package.swift + README.md + LICENSE（未带 Tests）。
+Modifications (SignKeeper):
+  Package.swift: 删除测试 target 与测试专用 OpenSSL binaryTarget。
+  swift-crypto exact 4.3.1 保持远程钉版。

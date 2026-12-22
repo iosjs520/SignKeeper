@@ -1,0 +1,4 @@
+Source: https://github.com/SideStore/minimuxer
+Commit: f7799c48a95a09ec4c94a8df58b0a55e0d8bb2bb (develop)
+License: AGPL-3.0 (see LICENSE)
+Vendored unmodified as local Swift package because upstream Package.swift uses local path dependencies (Common, DeviceGateway), which remote SPM cannot resolve.

@@ -1,0 +1,71 @@
+Source: https://github.com/SideStore/SideSign
+Commit: 752d1ef602aa792a432ffa1e71646dc1ecf7363c (main)
+License: 仓库无 LICENSE 文件，README 声明 GPL-3.0（见 README.md License 一节）。
+  与本项目 AGPL-3.0-only 兼容；上游补 LICENSE 前如实登记此状态。
+Vendored: 仅 Sources/ + Package.swift + README.md（未带 CLI/Tests/specs）。
+Modifications (SignKeeper):
+  1. Package.swift: branch 依赖改为本地路径（../CodeSignKit、../GSACryptoKit、
+     ../libdeflate、../AnisetteKit）；swift-crypto 保持 exact 4.3.1 远程；
+     删除 CLI 可执行与测试 target、动态库产品（本项目不用）。
+  2. Sources/Logging.swift: debugLog 上游无条件 print，改为
+     SideSignLogging.isLoggingEnabled 开关控制、默认全关（verbose 会打
+     token 类内容，绝不默认开）。
+  3. Sources/Anisette/AnisetteDataManager.swift: 禁用 remoteODA 路径
+     （从社区服务器下载苹果专有 ADI 库，红线）。getClient(.remoteODA)、
+     fetchODAInfo、downloadAndCacheLibs、setupFromRemote 全部 fail-closed
+     抛错。ADI 库只允许运行时从苹果官方 CDN 自行抽取后走 localODA。
+  待改（下一版签装时处理，本版未动）:
+  4. downloadProvisioningProfile 的 team-profile / manual-profile fallback
+     与 entitlements 交集注入：签名版需按严格匹配口径复核（profile 须含
+     本机设备、证书、App ID 一致；entitlements 须预埋/注入交集）。
+  5. (0.3.3) Authentication.swift: GrandSlam 请求 Content-Type 改
+     text/xml；登录 init/complete 自称 Android（anisetteData.clientInfo，
+     与 ADI 库来源一致，否则 -80045/-29003），apptokens
+     (com.apple.gs.xcode.auth) 经 clientInfoOverride 自称 Mac
+     （Constants.Anisette.macClientInfo，否则 -80046）。
+     DeveloperPortalAPI.swift: 门户请求 X-MMe-Client-Info 改 Mac 自称
+     （token 按 Mac 签发，切换身份会使会话失效）。
+  6. (0.3.4) Authentication.swift: 登录端点改 lookup bag 的 gsService
+     （Android 自称取 bag，实测 gsd.apple.com；写死 gsa 会吃 503 HTML，
+     AltStore#1834/iloader#921 实证）；UA 改 akd/1.0 CFNetwork/808.1.4；
+     每请求 ephemeral 新连接、5xx 重试一次、先判状态再解析、日志只记
+     状态/类型/键名；cpd 删除 X-Apple-I-SRL-NO（Android 自称不带
+     Mac 硬件标识）。
+  7. (0.3.5) Authentication.swift: gsService 补尾斜杠（主机非
+     gsa.apple.com 且路径以 /grandslam/GsService2 结尾 → GsService2/；
+     离线实证无斜杠 403 text/html 146B、补斜杠 200 plist，Apparition
+     gs_service_url() 同款）；sendAuthenticationRequest 把 cpd 的
+     X-Apple-I-MD-M / X-Mme-Device-Id 同步为 HTTP 头（压 503）；
+     Content-Type 保持 text/xml；UA 取 anisetteData.userAgent（本机
+     akd 不变、远程节点 UA）；gsService 缓存按 clientInfo 隔离。
+     AnisetteData 新增 portalClientInfo（远程=节点自称全程同步，
+     本机 nil 走原 Mac 切分段）；DeveloperPortalAPI 门户自称同理。
+     AnisetteDataManager: 新增 fetchRemoteServerInfo（/v3/client_info
+     取 client_info+user_agent）与 RemoteServerInfo；validateServer
+     只认 v3（删 v1 根路径回退）；fetchAnisetteData 远程模式必填
+     remoteServerInfo（缺失显式抛错，不拿安卓自称顶替），provisioning
+     与取头全程节点自称+UA。
+     RemoteAnisetteDataProvider: identifier 改 16 字节 base64（上游
+     hex）；get_headers 只走 v3、失败显式报错（删 v1 静默回退）；
+     GetHeadersError 原文透传（含 -45061，上层清 blob 重 provision）。
+  8. (0.3.6) Authentication.swift 输码后流程：validate 前与重新
+     登录前刷新 anisette（anisetteRefresher 注入）；2FA 头对齐
+     Apparition/isideload（akd UA、text/xml、去 SRL-NO 等）；
+     2FA 端点走 lookup bag（validateCode=gsa、
+     trustedDeviceSecondaryAuth=gsd）；apptokens 本机路线 Mac
+     自称+UA 成对组合；阶段日志 stageHandler；validate ec 读
+     顶层与 Status 两处。AnisetteKit Constants macClientInfo/
+     macUserAgent 同步更新。
+  9. (0.4.0) CodeSigning/CodeSignerAPI.swift: App 本体无已签名
+     entitlements（未签名包）时预埋 profile 基础权限
+     （application-identifier/team-identifier/get-task-allow，
+     keychain-access-groups 收敛为 application-identifier），
+     交集逻辑对该情形不再删钥匙串组；本体已有 entitlements 的
+     App 行为不变。DeveloperPortal/Authentication.swift 新增
+     clearGrandSlamBagCache() 公开 API（重置设备身份时清
+     lookup bag/gsService 静态缓存）。
+ 10. (0.2.1/0.4.2) DeveloperPortal 结果码：真实门户 addAppId
+     Bundle ID 冲突回 9401（2026-12-17 真机实测），上游表只有
+     旧码 35。Constants 新增 bundleIdentifierUnavailableAlternate
+     =9401，AppIDs.addAppID 的 resultCodeHandler 一并映射为
+     DeveloperPortalError.bundleIdentifierUnavailable。
